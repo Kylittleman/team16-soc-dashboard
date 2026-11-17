@@ -1,0 +1,22 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["prometheus:9090"]
+
+  # node_exporter running in Docker on the same machine as the stack
+  - job_name: core-host
+    static_configs:
+      - targets: ["node_exporter:9100"]
+
+  # Bryce's VMs. Replace the placeholder IPs with the Tailscale IPs (100.x.x.x)
+  # once the VMs are up, then run: docker compose restart prometheus
+  # - job_name: vm-servers
+  #   static_configs:
+  #     - targets:
+  #         - "100.x.x.x:9100"   # vm1
+  #         - "100.x.x.x:9100"   # vm2
+  #       labels:
+  #         group: monitored-servers
