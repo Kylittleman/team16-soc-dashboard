@@ -11,12 +11,15 @@ scrape_configs:
     static_configs:
       - targets: ["node_exporter:9100"]
 
-  # Bryce's VMs. Replace the placeholder IPs with the Tailscale IPs (100.x.x.x)
-  # once the VMs are up, then run: docker compose restart prometheus
-  # - job_name: vm-servers
-  #   static_configs:
-  #     - targets:
-  #         - "100.x.x.x:9100"   # vm1
-  #         - "100.x.x.x:9100"   # vm2
-  #       labels:
-  #         group: monitored-servers
+  # Bryce's Ubuntu servers on Oracle Cloud, reached over Tailscale.
+  # After editing, run: docker compose restart prometheus
+  - job_name: vm-servers
+    static_configs:
+      - targets: ["100.68.194.35:9100"]
+        labels:
+          group: monitored-servers
+          host: soc-cloud-1
+      - targets: ["100.74.194.45:9100"]
+        labels:
+          group: monitored-servers
+          host: soc-cloud-2

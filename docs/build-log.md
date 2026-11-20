@@ -17,3 +17,16 @@ Why: confirm current state before adding monitored VMs.
 - Git clean on `main`, in sync with origin (1 commit).
 - `prometheus/prometheus.yml`: `vm-servers` job still commented out with placeholder IPs.
 - Ubuntu Server ISOs found in Downloads (24.04.3 and 26.04.1).
+
+## 2026-11-20: Grafana outage after reboot
+- Problem: teammates reported http://100.81.209.47:3000 timing out. The PC had rebooted (2026-11-19 15:34) and Docker Desktop did not auto-start, so all three containers were down. Tailscale (a Windows service) was up.
+- Fix: started Docker Desktop manually; `restart: unless-stopped` brought prometheus, grafana, node_exporter back. Grafana bound to 127.0.0.1 and 100.81.209.47 again (Tailscale started first, so the bind worked). `/api/health` on the Tailscale IP returned 200.
+- To do: make Docker Desktop start at sign-in so a reboot doesn't take the dashboard down.
+
+## 2026-11-20: Bryce's replacement VMs (soc-cloud-1/2)
+- Bryce rebuilt the VMs as two Ubuntu servers on Oracle Cloud (always on, so no dependency on his laptop or kyspc): soc-cloud-1 `100.68.194.35`, soc-cloud-2 `100.74.194.45`, node_exporter on :9100, shared to the team over Tailscale. This likely replaces the plan to host VMs on kyspc in VirtualBox.
+- `tailscale ping` from kyspc works for both (via DERP relay), but TCP 9100 and 22 time out from both the Windows host and the Prometheus container.
+- Since the host itself is blocked (not just Docker), the block is on Bryce's side: his tailnet ACL for shared users or a VM firewall (ufw). Koki can reach the exporters, so it's specific to kyspc's node. Retested later the same day: still timing out. Even SSH (22) times out, and Tailscale drops ACL-denied packets silently, so a Tailscale ACL in Bryce's tailnet is the most likely cause (Oracle's default iptables would still allow 22).
+- Decision: use Bryce's Oracle Cloud servers as the monitored hosts; dropped the plan to build VirtualBox VMs on kyspc.
+- Enabled the `vm-servers` job in `prometheus/prometheus.yml` with both targets (labels `group: monitored-servers`, `host: soc-cloud-1/2`). Validated with `promtool check config`, then `docker compose restart prometheus`.
+- Result: `prometheus` and `core-host` UP; both `vm-servers` targets DOWN ("context deadline exceeded") until kyspc is allowed through on 9100. Prometheus will mark them UP automatically once access is fixed; no further config change needed.
