@@ -21,7 +21,7 @@ Why: confirm current state before adding monitored VMs.
 ## 2026-11-20: Grafana outage after reboot
 - Problem: teammates reported http://100.81.209.47:3000 timing out. The PC had rebooted (2026-11-19 15:34) and Docker Desktop did not auto-start, so all three containers were down. Tailscale (a Windows service) was up.
 - Fix: started Docker Desktop manually; `restart: unless-stopped` brought prometheus, grafana, node_exporter back. Grafana bound to 127.0.0.1 and 100.81.209.47 again (Tailscale started first, so the bind worked). `/api/health` on the Tailscale IP returned 200.
-- To do: make Docker Desktop start at sign-in so a reboot doesn't take the dashboard down.
+- Follow-up fix: enabled Docker Desktop "Start when you sign in" (`AutoStart: true` in `%APPDATA%/Docker/settings-store.json`, set while Docker was stopped so it would not be overwritten) and re-enabled its Windows startup entry. Restarted Docker Desktop: setting persisted, all 3 containers Up, Grafana health 200. Caveat: Docker still only starts after a Windows sign-in.
 
 ## 2026-11-20: Bryce's replacement VMs (soc-cloud-1/2)
 - Bryce rebuilt the VMs as two Ubuntu servers on Oracle Cloud (always on, so no dependency on his laptop or kyspc): soc-cloud-1 `100.68.194.35`, soc-cloud-2 `100.74.194.45`, node_exporter on :9100, shared to the team over Tailscale. This likely replaces the plan to host VMs on kyspc in VirtualBox.
@@ -30,3 +30,7 @@ Why: confirm current state before adding monitored VMs.
 - Decision: use Bryce's Oracle Cloud servers as the monitored hosts; dropped the plan to build VirtualBox VMs on kyspc.
 - Enabled the `vm-servers` job in `prometheus/prometheus.yml` with both targets (labels `group: monitored-servers`, `host: soc-cloud-1/2`). Validated with `promtool check config`, then `docker compose restart prometheus`.
 - Result: `prometheus` and `core-host` UP; both `vm-servers` targets DOWN ("context deadline exceeded") until kyspc is allowed through on 9100. Prometheus will mark them UP automatically once access is fixed; no further config change needed.
+
+## 2026-11-20: Access for James
+- Kyler shared kyspc with James over Tailscale (share only, not added to the tailnet; same as the other teammates).
+- Created Grafana user `james` (Main Org. **Editor**, not Grafana Admin), matching the other teammate accounts. Temporary password set by Kyler; James is to change it on first sign-in at /profile/password.
