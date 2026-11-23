@@ -34,3 +34,10 @@ Why: confirm current state before adding monitored VMs.
 ## 2026-11-20: Access for James
 - Kyler shared kyspc with James over Tailscale (share only, not added to the tailnet; same as the other teammates).
 - Created Grafana user `james` (Main Org. **Editor**, not Grafana Admin), matching the other teammate accounts. Temporary password set by Kyler; James is to change it on first sign-in at /profile/password.
+
+## 2026-11-23: Second Grafana outage
+- Problem: Koki reported Grafana timing out again (Nov 20, 7:32 PM). Docker Desktop logs showed its backend exited cleanly on 2026-11-20 at 18:45, about two hours after it had been started from an automated command session, with no reboot. Most likely cause: Docker Desktop had been launched as a child of that session and was closed along with it.
+- Fix: relaunched Docker Desktop through `explorer.exe` so it runs independently of any terminal (same as opening it from the Start menu). All 3 containers Up, Grafana health 200 on the Tailscale IP.
+- Lesson: always start Docker Desktop from the Start menu/tray or via Explorer, never as a child process of a script or terminal session that may close.
+- Prometheus `vm-servers` targets (soc-cloud-1/2) still DOWN (timeout) as of 2026-11-23; Bryce's Tailscale access for kyspc not fixed yet.
+- Invited Koki (`IkedaKoki0122`) and Bryce (`bryjohn01`) to the private GitHub repo with write access (pending until they accept).
