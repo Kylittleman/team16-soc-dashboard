@@ -41,3 +41,9 @@ Why: confirm current state before adding monitored VMs.
 - Lesson: always start Docker Desktop from the Start menu/tray or via Explorer, never as a child process of a script or terminal session that may close.
 - Prometheus `vm-servers` targets (soc-cloud-1/2) still DOWN (timeout) as of 2026-11-23; Bryce's Tailscale access for kyspc not fixed yet.
 - Invited Koki (`IkedaKoki0122`) and Bryce (`bryjohn01`) to the private GitHub repo with write access (pending until they accept).
+
+## 2026-11-23: Oracle VMs connected
+- Root cause of the vm-servers timeouts: Kyler had never accepted Bryce's Tailscale device-share invites for soc-cloud-1/2. `tailscale ping` still answered (misleading), but TCP traffic (9100, 22) was dropped until the shares were accepted. Bryce's ACLs were fine.
+- Fix: Kyler accepted both share emails. The VMs now appear in `tailscale status` with direct connections.
+- Result: all 4 Prometheus targets UP (prometheus, core-host, soc-cloud-1, soc-cloud-2). No Docker/WSL2 routing fix was needed: the Prometheus container reaches 100.x addresses through the host's Tailscale.
+- Lesson: a reply to `tailscale ping` does not prove a shared device is usable; check that it is listed in `tailscale status` (share accepted).
