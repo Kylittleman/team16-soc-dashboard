@@ -1,39 +1,55 @@
-# Server health dashboard — Koki Ikeda
+# Team 16 server health and network dashboard
 
-The shared Grafana dashboard was verified on November 23, 2026 with live data from both Oracle VMs collected by the shared Prometheus instance on Ky's PC.
+The shared dashboard was verified on **November 27, 2026** against live data collected by the shared Prometheus on Ky's PC. It has 14 panels: Koki's original 12 panels plus James's two network panels, reviewed and integrated by Koki. PR #1 containing the original dashboard artifacts was merged before this update.
 
-[Open the shared dashboard](http://100.81.209.47:3000/d/team16-server-overview/team-16-7c-server-health?var-job=vm-servers&var-instance=%24__all). Tailscale and your existing Grafana account are required.
+[Open both VMs in Grafana](http://100.81.209.47:3000/d/team16-server-overview/team-16-7c-server-health?from=now-1h&to=now&var-job=vm-servers&var-instance=%24__all&refresh=15s). Tailscale and your existing Grafana account are required.
 
 ## Files
 
-- `dashboards/team16-server-health.json`: export read back from the shared Grafana after verification.
-- `docs/screenshots/shared-vm-overview.jpg`: both VMs in the shared dashboard.
-- `docs/screenshots/shared-soc-cloud-1.jpg` and `shared-soc-cloud-2.jpg`: each VM selected independently.
-- `docs/evidence/shared-dashboard-validation-2026-11-23.json`: query results and scrape-health evidence from the shared Grafana's Prometheus proxy.
+- `dashboards/team16-server-health.json`: final export read back from the shared Grafana.
+- `docs/screenshots/shared-vm-overview.jpg`: both VMs, server health and inventory.
+- `docs/screenshots/shared-network-overview.jpg`: both VMs, incoming and outgoing traffic.
+- `docs/screenshots/shared-soc-cloud-1.jpg` and `shared-soc-cloud-2.jpg`: each VM's health view.
+- `docs/screenshots/shared-network-soc-cloud-1.jpg` and `shared-network-soc-cloud-2.jpg`: each VM's network view.
+- `docs/evidence/shared-dashboard-validation-2026-11-27.json`: current target health and query validation. The November 23 evidence is retained as history.
+- [Network panel review](network-panel-review.md): specific fixes and contribution credit.
+- [Demo walkthrough](demo-runbook.md): presentation steps, short spoken script, and fallback.
+
+All six screenshots were refreshed on November 27 from the shared instance. They are snapshots of real metrics; current readings will differ.
 
 ## Display and validation
 
-The 12 panels include an introduction, exporter status, CPU utilization, memory utilization, highest disk utilization, CPU and memory history, disk usage and available space by mount, uptime, logical CPU count, and total memory. The default time range is one hour, with automatic refresh every 15 seconds.
+The 14 panels cover an introduction, exporter status, CPU utilization, memory utilization, highest disk utilization, CPU and memory history, disk usage and available space by mount, uptime, logical CPU count, total memory, network input, and network output. The default time range is one hour with a 15-second refresh.
 
-Choose `vm-servers` in **Exporter job** to display the two Oracle VMs. Choose **All** in **Host** for both, or select an individual address:
+Choose `vm-servers` in **Exporter job**, then **All** in **Host** for both Oracle VMs or select one address:
 
 | Server | Instance |
 | --- | --- |
 | soc-cloud-1 | 100.68.194.35:9100 |
 | soc-cloud-2 | 100.74.194.45:9100 |
 
-All four shared Prometheus targets were UP: Prometheus itself, the core-host exporter, and both VM exporters. All nine distinct dashboard queries returned finite data for both VMs, all exporters, and each VM individually. CPU and memory histories were checked over one hour, and both VMs exported their real root filesystems.
+Validation at 10:46 Mountain time on November 27 confirmed:
 
-CPU utilization divides non-idle CPU time by total accounted CPU time over the same interval. Guest modes are excluded from the total to prevent double counting. Memory utilization is `1 - MemAvailable / MemTotal`. Disk usage is `1 - available / size`, including filesystem-reserved space. The highest-disk card shows the busiest exported mount, which was `/boot` at about 27.8%; root usage was about 7.5%. Missing data remains missing. Exporter status indicates scrape success, and the 80%/90% color thresholds are visual indicators, not alert rules.
+- All four shared Prometheus targets were UP with no scrape error: Prometheus, core-host, and both VM exporters.
+- Eleven distinct instant queries returned finite values under four selections: both VMs, all node exporters, and each VM separately. Network results followed the selected host/job.
+- CPU, memory, network-input, and network-output history contained finite samples over a one-hour range. Each VM exposed its real root filesystem.
+- Network rates were nonnegative and excluded loopback, Docker, veth, and bridge interfaces.
+- The existing 12 panels retained their definitions. Grafana normalized optional empty `targets`/`overrides` fields during save; no original query, layout, or presentation option changed.
 
-The shared dashboard already existed. Only the CPU expressions in panels 3 and 6 and panel 3's explanatory text were updated on November 23. Other panels and dashboard settings were preserved. Network-traffic panels and alert-rule work belong to the other assigned contributors and are not part of these 12 panels.
+The validation script itself made no changes, so its `updated_panel_ids` is empty. The network integration was saved immediately beforehand in panels 13 and 14. Shared Grafana was running version 13.3.1.
+
+## Reading the metrics
+
+CPU utilization divides non-idle CPU time by total accounted CPU time over the same interval, excluding guest modes from the total. Memory utilization uses `1 - MemAvailable / MemTotal`. Disk usage uses `1 - available / size`, including filesystem-reserved space. The highest-disk card shows the busiest exported mount; in this validation `/boot` was about 27.8%, while `/` was about 7.8%. Mount values are not summed.
+
+Network counters are converted to bytes per second with `rate()` and Grafana's adaptive `$__rate_interval`. `B/s` and `kB/s` are rates, not cumulative bytes or bits per second. The VM primary interface (`enp0s6`) and Tailscale overlay (`tailscale0`) are separate series; summing them would double count some traffic. Traffic spikes provide investigation context but do not establish an attack by themselves.
+
+Missing data remains missing. UP means Prometheus successfully scraped an exporter, not that the host is secure. The 80%/90% resource colors are visual thresholds, not Grafana alert rules. This update does not configure or verify alert rules; that remains the alert contributors' work.
 
 ## Import and maintenance
 
-Use Grafana's dashboard import screen to import `dashboards/team16-server-health.json` if restoring the dashboard. It uses UID `team16-server-overview`; do not blindly overwrite a newer dashboard with the same UID after teammates add panels. Review and merge changes first. The current instance uses the existing Prometheus data source UID `PBFA97CFB590B2093` in folder **Team 16 - CYBER 344**. Select the appropriate Prometheus source when importing elsewhere.
+The export uses UID `team16-server-overview` in folder **Team 16 - CYBER 344** and the existing Prometheus datasource UID `PBFA97CFB590B2093`. In another instance, choose its Prometheus datasource. Use a different dashboard UID for an independent copy.
 
-The screenshots show the shared environment, not the temporary local Grafana/Prometheus stack used during the earlier outage. No passwords or API tokens are included.
+Before restoring this export, read the current shared dashboard and merge teammates' newer changes. Do not blindly overwrite it. The November 27 live update used a fresh resourceVersion to protect against concurrent edits. No Docker, Prometheus, firewall, VM, account, or alert configuration was changed.
 
-## Writeup paragraph
-
-I developed the Grafana server-health dashboard for our SOC project using metrics collected by Prometheus from node_exporter. The dashboard displays exporter availability, CPU and memory utilization, filesystem usage and available space, uptime, and host capacity, with filters for the exporter job and individual server and a 15-second refresh interval. While the shared Grafana instance was unavailable, I validated the dashboard in a separate local Grafana/Prometheus environment using real data from both Oracle VMs. After shared access was restored, I updated the CPU calculation and verified the dashboard against the shared Prometheus instance on November 23. I checked nine distinct queries across both-VM, all-exporter, and individual-VM selections, confirmed both VM exporters were UP, and verified CPU/memory history and root-filesystem data. I prepared the shared-instance dashboard JSON, screenshots, and validation evidence so the configuration can be reviewed and reproduced.
+The export and evidence contain no passwords or API tokens. Technical references: [Grafana Prometheus variables](https://grafana.com/docs/grafana/latest/datasources/prometheus/template-variables/) and [Prometheus rate()](https://prometheus.io/docs/prometheus/latest/querying/functions/#rate).

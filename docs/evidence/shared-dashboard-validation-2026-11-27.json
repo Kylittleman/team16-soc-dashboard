@@ -1,0 +1,1932 @@
+{
+  "checked_at": "2026-11-27T10:46:37.772898-07:00",
+  "scope": "Shared Grafana on KysPC, using shared Prometheus and both real Oracle VMs.",
+  "base_url": "http://100.81.209.47:3000",
+  "grafana_health": {
+    "database": "ok",
+    "version": "13.3.1",
+    "commit": "da3aa3ff574e7dbbf808c66b6daa744defed0441"
+  },
+  "updated_panel_ids": [],
+  "panel_count": 14,
+  "distinct_queries_per_selection": 11,
+  "selections": [
+    "Both VMs",
+    "All exporters",
+    "100.68.194.35:9100",
+    "100.74.194.45:9100"
+  ],
+  "targets": [
+    {
+      "labels": {
+        "instance": "node_exporter:9100",
+        "job": "core-host"
+      },
+      "health": "up",
+      "lastError": "",
+      "lastScrape": "2026-11-27T17:46:27.573864919Z"
+    },
+    {
+      "labels": {
+        "instance": "prometheus:9090",
+        "job": "prometheus"
+      },
+      "health": "up",
+      "lastError": "",
+      "lastScrape": "2026-11-27T17:46:28.675737673Z"
+    },
+    {
+      "labels": {
+        "group": "monitored-servers",
+        "host": "soc-cloud-1",
+        "instance": "100.68.194.35:9100",
+        "job": "vm-servers"
+      },
+      "health": "up",
+      "lastError": "",
+      "lastScrape": "2026-11-27T17:46:35.113809382Z"
+    },
+    {
+      "labels": {
+        "group": "monitored-servers",
+        "host": "soc-cloud-2",
+        "instance": "100.74.194.45:9100",
+        "job": "vm-servers"
+      },
+      "health": "up",
+      "lastError": "",
+      "lastScrape": "2026-11-27T17:46:32.333444597Z"
+    }
+  ],
+  "checks": [
+    {
+      "selection": "Both VMs",
+      "panel": "Exporter status",
+      "expression": "up{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100\"}",
+      "results": [
+        {
+          "metric": {
+            "__name__": "up",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801597.954,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801597.954,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "Both VMs",
+      "panel": "CPU utilization",
+      "expression": "100 * (1 - (sum by (instance, job) (rate(node_cpu_seconds_total{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100\",mode=\"idle\"}[1m]))) / (sum by (instance, job) (rate(node_cpu_seconds_total{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100\",mode!~\"guest|guest_nice\"}[1m])) > 0))",
+      "results": [
+        {
+          "metric": {
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801597.991,
+            "1.19999999999989"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801597.991,
+            "2.377777777778267"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "Both VMs",
+      "panel": "Memory utilization",
+      "expression": "100 * (1 - node_memory_MemAvailable_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100\"} / node_memory_MemTotal_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100\"})",
+      "results": [
+        {
+          "metric": {
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.028,
+            "22.23616177001082"
+          ]
+        },
+        {
+          "metric": {
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.028,
+            "22.28005130466151"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "Both VMs",
+      "panel": "Highest disk utilization",
+      "expression": "max by (instance, job) (100 * (1 - node_filesystem_avail_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} / (node_filesystem_size_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} > 0)))",
+      "results": [
+        {
+          "metric": {
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.068,
+            "27.75444832049847"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.068,
+            "27.75444832049847"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "Both VMs",
+      "panel": "CPU utilization over time",
+      "history_points": {
+        "100.68.194.35:9100": 121,
+        "100.74.194.45:9100": 121
+      }
+    },
+    {
+      "selection": "Both VMs",
+      "panel": "Memory utilization over time",
+      "history_points": {
+        "100.68.194.35:9100": 121,
+        "100.74.194.45:9100": 121
+      }
+    },
+    {
+      "selection": "Both VMs",
+      "panel": "Disk utilization by mount",
+      "expression": "100 * (1 - node_filesystem_avail_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} / (node_filesystem_size_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} > 0))",
+      "results": [
+        {
+          "metric": {
+            "device": "/dev/sda1",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/"
+          },
+          "value": [
+            1795801598.273,
+            "7.793504465143563"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sda15",
+            "fstype": "vfat",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot/efi"
+          },
+          "value": [
+            1795801598.273,
+            "6.496076800513073"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sda16",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot"
+          },
+          "value": [
+            1795801598.273,
+            "27.75444832049847"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sda1",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/"
+          },
+          "value": [
+            1795801598.273,
+            "7.775188945874357"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sda15",
+            "fstype": "vfat",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot/efi"
+          },
+          "value": [
+            1795801598.273,
+            "6.496076800513073"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sda16",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot"
+          },
+          "value": [
+            1795801598.273,
+            "27.75444832049847"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "Both VMs",
+      "panel": "Available disk space by mount",
+      "expression": "node_filesystem_avail_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} and (node_filesystem_size_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} > 0)",
+      "results": [
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda1",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/"
+          },
+          "value": [
+            1795801598.312,
+            "43633283072"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda15",
+            "fstype": "vfat",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot/efi"
+          },
+          "value": [
+            1795801598.312,
+            "95547904"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda16",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot"
+          },
+          "value": [
+            1795801598.312,
+            "674381824"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda1",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/"
+          },
+          "value": [
+            1795801598.312,
+            "43641950208"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda15",
+            "fstype": "vfat",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot/efi"
+          },
+          "value": [
+            1795801598.312,
+            "95547904"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda16",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot"
+          },
+          "value": [
+            1795801598.312,
+            "674381824"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "Both VMs",
+      "panel": "System uptime",
+      "expression": "time() - node_boot_time_seconds{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100\"}",
+      "results": [
+        {
+          "metric": {
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.351,
+            "225503.35100007057"
+          ]
+        },
+        {
+          "metric": {
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.351,
+            "225148.35100007057"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "Both VMs",
+      "panel": "Logical CPU cores",
+      "expression": "count by (instance, job) (node_cpu_seconds_total{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100\",mode=\"idle\"})",
+      "results": [
+        {
+          "metric": {
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.389,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.389,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "Both VMs",
+      "panel": "Total memory",
+      "expression": "node_memory_MemTotal_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100\"}",
+      "results": [
+        {
+          "metric": {
+            "__name__": "node_memory_MemTotal_bytes",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.432,
+            "2043822080"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_memory_MemTotal_bytes",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.432,
+            "2043822080"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "Both VMs",
+      "panel": "Network in per server",
+      "expression": "rate(node_network_receive_bytes_total{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100\",device!~\"lo|docker.*|veth.*|br-.*\"}[1m])",
+      "results": [
+        {
+          "metric": {
+            "device": "enp0s6",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.47,
+            "588.7555555555555"
+          ]
+        },
+        {
+          "metric": {
+            "device": "tailscale0",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.47,
+            "51.133333333333326"
+          ]
+        },
+        {
+          "metric": {
+            "device": "enp0s6",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.47,
+            "995.5777777777777"
+          ]
+        },
+        {
+          "metric": {
+            "device": "tailscale0",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.47,
+            "51.133333333333326"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "Both VMs",
+      "panel": "Network in per server",
+      "history_points": {
+        "100.68.194.35:9100 / enp0s6": 121,
+        "100.74.194.45:9100 / enp0s6": 121,
+        "100.68.194.35:9100 / tailscale0": 121,
+        "100.74.194.45:9100 / tailscale0": 121
+      }
+    },
+    {
+      "selection": "Both VMs",
+      "panel": "Network out per server",
+      "expression": "rate(node_network_transmit_bytes_total{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100\",device!~\"lo|docker.*|veth.*|br-.*\"}[1m])",
+      "results": [
+        {
+          "metric": {
+            "device": "enp0s6",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.57,
+            "2889.2"
+          ]
+        },
+        {
+          "metric": {
+            "device": "tailscale0",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.57,
+            "1259.6"
+          ]
+        },
+        {
+          "metric": {
+            "device": "enp0s6",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.57,
+            "3127.933333333333"
+          ]
+        },
+        {
+          "metric": {
+            "device": "tailscale0",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.57,
+            "1256.911111111111"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "Both VMs",
+      "panel": "Network out per server",
+      "history_points": {
+        "100.68.194.35:9100 / enp0s6": 121,
+        "100.74.194.45:9100 / enp0s6": 121,
+        "100.68.194.35:9100 / tailscale0": 121,
+        "100.74.194.45:9100 / tailscale0": 121
+      }
+    },
+    {
+      "selection": "All exporters",
+      "panel": "Exporter status",
+      "expression": "up{job=~\"core\\\\-host|vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100|node_exporter:9100\"}",
+      "results": [
+        {
+          "metric": {
+            "__name__": "up",
+            "instance": "node_exporter:9100",
+            "job": "core-host"
+          },
+          "value": [
+            1795801598.661,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.661,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.661,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "All exporters",
+      "panel": "CPU utilization",
+      "expression": "100 * (1 - (sum by (instance, job) (rate(node_cpu_seconds_total{job=~\"core\\\\-host|vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100|node_exporter:9100\",mode=\"idle\"}[1m]))) / (sum by (instance, job) (rate(node_cpu_seconds_total{job=~\"core\\\\-host|vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100|node_exporter:9100\",mode!~\"guest|guest_nice\"}[1m])) > 0))",
+      "results": [
+        {
+          "metric": {
+            "instance": "node_exporter:9100",
+            "job": "core-host"
+          },
+          "value": [
+            1795801598.696,
+            "0.4393852314650948"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.696,
+            "1.19999999999989"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.696,
+            "2.377777777778267"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "All exporters",
+      "panel": "Memory utilization",
+      "expression": "100 * (1 - node_memory_MemAvailable_bytes{job=~\"core\\\\-host|vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100|node_exporter:9100\"} / node_memory_MemTotal_bytes{job=~\"core\\\\-host|vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100|node_exporter:9100\"})",
+      "results": [
+        {
+          "metric": {
+            "instance": "node_exporter:9100",
+            "job": "core-host"
+          },
+          "value": [
+            1795801598.734,
+            "6.842742326415852"
+          ]
+        },
+        {
+          "metric": {
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.734,
+            "22.23616177001082"
+          ]
+        },
+        {
+          "metric": {
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.734,
+            "22.28005130466151"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "All exporters",
+      "panel": "Highest disk utilization",
+      "expression": "max by (instance, job) (100 * (1 - node_filesystem_avail_bytes{job=~\"core\\\\-host|vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100|node_exporter:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} / (node_filesystem_size_bytes{job=~\"core\\\\-host|vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100|node_exporter:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} > 0)))",
+      "results": [
+        {
+          "metric": {
+            "instance": "node_exporter:9100",
+            "job": "core-host"
+          },
+          "value": [
+            1795801598.771,
+            "5.5181690667302385"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.771,
+            "27.75444832049847"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.771,
+            "27.75444832049847"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "All exporters",
+      "panel": "Disk utilization by mount",
+      "expression": "100 * (1 - node_filesystem_avail_bytes{job=~\"core\\\\-host|vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100|node_exporter:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} / (node_filesystem_size_bytes{job=~\"core\\\\-host|vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100|node_exporter:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} > 0))",
+      "results": [
+        {
+          "metric": {
+            "device": "/dev/sdd",
+            "fstype": "ext4",
+            "instance": "node_exporter:9100",
+            "job": "core-host",
+            "mountpoint": "/etc/hostname"
+          },
+          "value": [
+            1795801598.881,
+            "5.5181690667302385"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sdd",
+            "fstype": "ext4",
+            "instance": "node_exporter:9100",
+            "job": "core-host",
+            "mountpoint": "/etc/hosts"
+          },
+          "value": [
+            1795801598.881,
+            "5.5181690667302385"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sdd",
+            "fstype": "ext4",
+            "instance": "node_exporter:9100",
+            "job": "core-host",
+            "mountpoint": "/etc/resolv.conf"
+          },
+          "value": [
+            1795801598.881,
+            "5.5181690667302385"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sda1",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/"
+          },
+          "value": [
+            1795801598.881,
+            "7.793504465143563"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sda15",
+            "fstype": "vfat",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot/efi"
+          },
+          "value": [
+            1795801598.881,
+            "6.496076800513073"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sda16",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot"
+          },
+          "value": [
+            1795801598.881,
+            "27.75444832049847"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sda1",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/"
+          },
+          "value": [
+            1795801598.881,
+            "7.775188945874357"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sda15",
+            "fstype": "vfat",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot/efi"
+          },
+          "value": [
+            1795801598.881,
+            "6.496076800513073"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sda16",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot"
+          },
+          "value": [
+            1795801598.881,
+            "27.75444832049847"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "All exporters",
+      "panel": "Available disk space by mount",
+      "expression": "node_filesystem_avail_bytes{job=~\"core\\\\-host|vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100|node_exporter:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} and (node_filesystem_size_bytes{job=~\"core\\\\-host|vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100|node_exporter:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} > 0)",
+      "results": [
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sdd",
+            "fstype": "ext4",
+            "instance": "node_exporter:9100",
+            "job": "core-host",
+            "mountpoint": "/etc/hostname"
+          },
+          "value": [
+            1795801598.918,
+            "1021444186112"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sdd",
+            "fstype": "ext4",
+            "instance": "node_exporter:9100",
+            "job": "core-host",
+            "mountpoint": "/etc/hosts"
+          },
+          "value": [
+            1795801598.918,
+            "1021444186112"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sdd",
+            "fstype": "ext4",
+            "instance": "node_exporter:9100",
+            "job": "core-host",
+            "mountpoint": "/etc/resolv.conf"
+          },
+          "value": [
+            1795801598.918,
+            "1021444186112"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda1",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/"
+          },
+          "value": [
+            1795801598.918,
+            "43633283072"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda15",
+            "fstype": "vfat",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot/efi"
+          },
+          "value": [
+            1795801598.918,
+            "95547904"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda16",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot"
+          },
+          "value": [
+            1795801598.918,
+            "674381824"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda1",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/"
+          },
+          "value": [
+            1795801598.918,
+            "43641950208"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda15",
+            "fstype": "vfat",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot/efi"
+          },
+          "value": [
+            1795801598.918,
+            "95547904"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda16",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot"
+          },
+          "value": [
+            1795801598.918,
+            "674381824"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "All exporters",
+      "panel": "System uptime",
+      "expression": "time() - node_boot_time_seconds{job=~\"core\\\\-host|vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100|node_exporter:9100\"}",
+      "results": [
+        {
+          "metric": {
+            "instance": "node_exporter:9100",
+            "job": "core-host"
+          },
+          "value": [
+            1795801598.955,
+            "329277.9549999237"
+          ]
+        },
+        {
+          "metric": {
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.955,
+            "225503.9549999237"
+          ]
+        },
+        {
+          "metric": {
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.955,
+            "225148.9549999237"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "All exporters",
+      "panel": "Logical CPU cores",
+      "expression": "count by (instance, job) (node_cpu_seconds_total{job=~\"core\\\\-host|vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100|node_exporter:9100\",mode=\"idle\"})",
+      "results": [
+        {
+          "metric": {
+            "instance": "node_exporter:9100",
+            "job": "core-host"
+          },
+          "value": [
+            1795801598.991,
+            "12"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.991,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801598.991,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "All exporters",
+      "panel": "Total memory",
+      "expression": "node_memory_MemTotal_bytes{job=~\"core\\\\-host|vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100|node_exporter:9100\"}",
+      "results": [
+        {
+          "metric": {
+            "__name__": "node_memory_MemTotal_bytes",
+            "instance": "node_exporter:9100",
+            "job": "core-host"
+          },
+          "value": [
+            1795801599.026,
+            "16730243072"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_memory_MemTotal_bytes",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.026,
+            "2043822080"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_memory_MemTotal_bytes",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.026,
+            "2043822080"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "All exporters",
+      "panel": "Network in per server",
+      "expression": "rate(node_network_receive_bytes_total{job=~\"core\\\\-host|vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100|node_exporter:9100\",device!~\"lo|docker.*|veth.*|br-.*\"}[1m])",
+      "results": [
+        {
+          "metric": {
+            "device": "eth0",
+            "instance": "node_exporter:9100",
+            "job": "core-host"
+          },
+          "value": [
+            1795801599.061,
+            "46.46666666666666"
+          ]
+        },
+        {
+          "metric": {
+            "device": "enp0s6",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.061,
+            "588.7555555555555"
+          ]
+        },
+        {
+          "metric": {
+            "device": "tailscale0",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.061,
+            "51.133333333333326"
+          ]
+        },
+        {
+          "metric": {
+            "device": "enp0s6",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.061,
+            "995.5777777777777"
+          ]
+        },
+        {
+          "metric": {
+            "device": "tailscale0",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.061,
+            "51.133333333333326"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "All exporters",
+      "panel": "Network out per server",
+      "expression": "rate(node_network_transmit_bytes_total{job=~\"core\\\\-host|vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100|100\\\\.74\\\\.194\\\\.45:9100|node_exporter:9100\",device!~\"lo|docker.*|veth.*|br-.*\"}[1m])",
+      "results": [
+        {
+          "metric": {
+            "device": "eth0",
+            "instance": "node_exporter:9100",
+            "job": "core-host"
+          },
+          "value": [
+            1795801599.098,
+            "844.3777777777776"
+          ]
+        },
+        {
+          "metric": {
+            "device": "enp0s6",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.098,
+            "2889.2"
+          ]
+        },
+        {
+          "metric": {
+            "device": "tailscale0",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.098,
+            "1259.6"
+          ]
+        },
+        {
+          "metric": {
+            "device": "enp0s6",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.098,
+            "3127.933333333333"
+          ]
+        },
+        {
+          "metric": {
+            "device": "tailscale0",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.098,
+            "1256.911111111111"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.68.194.35:9100",
+      "panel": "Exporter status",
+      "expression": "up{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100\"}",
+      "results": [
+        {
+          "metric": {
+            "__name__": "up",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.136,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.68.194.35:9100",
+      "panel": "CPU utilization",
+      "expression": "100 * (1 - (sum by (instance, job) (rate(node_cpu_seconds_total{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100\",mode=\"idle\"}[1m]))) / (sum by (instance, job) (rate(node_cpu_seconds_total{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100\",mode!~\"guest|guest_nice\"}[1m])) > 0))",
+      "results": [
+        {
+          "metric": {
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.176,
+            "2.377777777778267"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.68.194.35:9100",
+      "panel": "Memory utilization",
+      "expression": "100 * (1 - node_memory_MemAvailable_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100\"} / node_memory_MemTotal_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100\"})",
+      "results": [
+        {
+          "metric": {
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.217,
+            "22.28005130466151"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.68.194.35:9100",
+      "panel": "Highest disk utilization",
+      "expression": "max by (instance, job) (100 * (1 - node_filesystem_avail_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} / (node_filesystem_size_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} > 0)))",
+      "results": [
+        {
+          "metric": {
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.256,
+            "27.75444832049847"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.68.194.35:9100",
+      "panel": "Disk utilization by mount",
+      "expression": "100 * (1 - node_filesystem_avail_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} / (node_filesystem_size_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} > 0))",
+      "results": [
+        {
+          "metric": {
+            "device": "/dev/sda1",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/"
+          },
+          "value": [
+            1795801599.378,
+            "7.775188945874357"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sda15",
+            "fstype": "vfat",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot/efi"
+          },
+          "value": [
+            1795801599.378,
+            "6.496076800513073"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sda16",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot"
+          },
+          "value": [
+            1795801599.378,
+            "27.75444832049847"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.68.194.35:9100",
+      "panel": "Available disk space by mount",
+      "expression": "node_filesystem_avail_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} and (node_filesystem_size_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} > 0)",
+      "results": [
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda1",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/"
+          },
+          "value": [
+            1795801599.415,
+            "43641950208"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda15",
+            "fstype": "vfat",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot/efi"
+          },
+          "value": [
+            1795801599.415,
+            "95547904"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda16",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot"
+          },
+          "value": [
+            1795801599.415,
+            "674381824"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.68.194.35:9100",
+      "panel": "System uptime",
+      "expression": "time() - node_boot_time_seconds{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100\"}",
+      "results": [
+        {
+          "metric": {
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.454,
+            "225149.45399999619"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.68.194.35:9100",
+      "panel": "Logical CPU cores",
+      "expression": "count by (instance, job) (node_cpu_seconds_total{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100\",mode=\"idle\"})",
+      "results": [
+        {
+          "metric": {
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.493,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.68.194.35:9100",
+      "panel": "Total memory",
+      "expression": "node_memory_MemTotal_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100\"}",
+      "results": [
+        {
+          "metric": {
+            "__name__": "node_memory_MemTotal_bytes",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.534,
+            "2043822080"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.68.194.35:9100",
+      "panel": "Network in per server",
+      "expression": "rate(node_network_receive_bytes_total{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100\",device!~\"lo|docker.*|veth.*|br-.*\"}[1m])",
+      "results": [
+        {
+          "metric": {
+            "device": "enp0s6",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.578,
+            "995.5777777777777"
+          ]
+        },
+        {
+          "metric": {
+            "device": "tailscale0",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.578,
+            "51.133333333333326"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.68.194.35:9100",
+      "panel": "Network out per server",
+      "expression": "rate(node_network_transmit_bytes_total{job=~\"vm\\\\-servers\",instance=~\"100\\\\.68\\\\.194\\\\.35:9100\",device!~\"lo|docker.*|veth.*|br-.*\"}[1m])",
+      "results": [
+        {
+          "metric": {
+            "device": "enp0s6",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.616,
+            "3127.933333333333"
+          ]
+        },
+        {
+          "metric": {
+            "device": "tailscale0",
+            "group": "monitored-servers",
+            "host": "soc-cloud-1",
+            "instance": "100.68.194.35:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.616,
+            "1256.911111111111"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.74.194.45:9100",
+      "panel": "Exporter status",
+      "expression": "up{job=~\"vm\\\\-servers\",instance=~\"100\\\\.74\\\\.194\\\\.45:9100\"}",
+      "results": [
+        {
+          "metric": {
+            "__name__": "up",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.652,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.74.194.45:9100",
+      "panel": "CPU utilization",
+      "expression": "100 * (1 - (sum by (instance, job) (rate(node_cpu_seconds_total{job=~\"vm\\\\-servers\",instance=~\"100\\\\.74\\\\.194\\\\.45:9100\",mode=\"idle\"}[1m]))) / (sum by (instance, job) (rate(node_cpu_seconds_total{job=~\"vm\\\\-servers\",instance=~\"100\\\\.74\\\\.194\\\\.45:9100\",mode!~\"guest|guest_nice\"}[1m])) > 0))",
+      "results": [
+        {
+          "metric": {
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.689,
+            "1.19999999999989"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.74.194.45:9100",
+      "panel": "Memory utilization",
+      "expression": "100 * (1 - node_memory_MemAvailable_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.74\\\\.194\\\\.45:9100\"} / node_memory_MemTotal_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.74\\\\.194\\\\.45:9100\"})",
+      "results": [
+        {
+          "metric": {
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.727,
+            "22.23616177001082"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.74.194.45:9100",
+      "panel": "Highest disk utilization",
+      "expression": "max by (instance, job) (100 * (1 - node_filesystem_avail_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.74\\\\.194\\\\.45:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} / (node_filesystem_size_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.74\\\\.194\\\\.45:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} > 0)))",
+      "results": [
+        {
+          "metric": {
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.77,
+            "27.75444832049847"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.74.194.45:9100",
+      "panel": "Disk utilization by mount",
+      "expression": "100 * (1 - node_filesystem_avail_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.74\\\\.194\\\\.45:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} / (node_filesystem_size_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.74\\\\.194\\\\.45:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} > 0))",
+      "results": [
+        {
+          "metric": {
+            "device": "/dev/sda1",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/"
+          },
+          "value": [
+            1795801599.88,
+            "7.793504465143563"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sda15",
+            "fstype": "vfat",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot/efi"
+          },
+          "value": [
+            1795801599.88,
+            "6.496076800513073"
+          ]
+        },
+        {
+          "metric": {
+            "device": "/dev/sda16",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot"
+          },
+          "value": [
+            1795801599.88,
+            "27.75444832049847"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.74.194.45:9100",
+      "panel": "Available disk space by mount",
+      "expression": "node_filesystem_avail_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.74\\\\.194\\\\.45:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} and (node_filesystem_size_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.74\\\\.194\\\\.45:9100\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs|proc|sysfs|cgroup.*|nsfs|tracefs|debugfs\"} > 0)",
+      "results": [
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda1",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/"
+          },
+          "value": [
+            1795801599.915,
+            "43633283072"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda15",
+            "fstype": "vfat",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot/efi"
+          },
+          "value": [
+            1795801599.915,
+            "95547904"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "node_filesystem_avail_bytes",
+            "device": "/dev/sda16",
+            "fstype": "ext4",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers",
+            "mountpoint": "/boot"
+          },
+          "value": [
+            1795801599.915,
+            "674381824"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.74.194.45:9100",
+      "panel": "System uptime",
+      "expression": "time() - node_boot_time_seconds{job=~\"vm\\\\-servers\",instance=~\"100\\\\.74\\\\.194\\\\.45:9100\"}",
+      "results": [
+        {
+          "metric": {
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.956,
+            "225504.95600008965"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.74.194.45:9100",
+      "panel": "Logical CPU cores",
+      "expression": "count by (instance, job) (node_cpu_seconds_total{job=~\"vm\\\\-servers\",instance=~\"100\\\\.74\\\\.194\\\\.45:9100\",mode=\"idle\"})",
+      "results": [
+        {
+          "metric": {
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801599.998,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.74.194.45:9100",
+      "panel": "Total memory",
+      "expression": "node_memory_MemTotal_bytes{job=~\"vm\\\\-servers\",instance=~\"100\\\\.74\\\\.194\\\\.45:9100\"}",
+      "results": [
+        {
+          "metric": {
+            "__name__": "node_memory_MemTotal_bytes",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801600.037,
+            "2043822080"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.74.194.45:9100",
+      "panel": "Network in per server",
+      "expression": "rate(node_network_receive_bytes_total{job=~\"vm\\\\-servers\",instance=~\"100\\\\.74\\\\.194\\\\.45:9100\",device!~\"lo|docker.*|veth.*|br-.*\"}[1m])",
+      "results": [
+        {
+          "metric": {
+            "device": "enp0s6",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801600.074,
+            "588.7555555555555"
+          ]
+        },
+        {
+          "metric": {
+            "device": "tailscale0",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801600.074,
+            "51.133333333333326"
+          ]
+        }
+      ]
+    },
+    {
+      "selection": "100.74.194.45:9100",
+      "panel": "Network out per server",
+      "expression": "rate(node_network_transmit_bytes_total{job=~\"vm\\\\-servers\",instance=~\"100\\\\.74\\\\.194\\\\.45:9100\",device!~\"lo|docker.*|veth.*|br-.*\"}[1m])",
+      "results": [
+        {
+          "metric": {
+            "device": "enp0s6",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801600.111,
+            "2889.2"
+          ]
+        },
+        {
+          "metric": {
+            "device": "tailscale0",
+            "group": "monitored-servers",
+            "host": "soc-cloud-2",
+            "instance": "100.74.194.45:9100",
+            "job": "vm-servers"
+          },
+          "value": [
+            1795801600.111,
+            "1259.6"
+          ]
+        }
+      ]
+    }
+  ]
+}
