@@ -37,12 +37,6 @@ node_exporter (9100) are bound to localhost in docker-compose.yml.
 5. Create a Grafana user for each teammate (Administration > Users) with the **Editor**
    role. Keep Admin for yourself, and change the default admin password first.
 
-## Add Bryce's VMs
-
-1. Edit `prometheus/prometheus.yml`, uncomment the `vm-servers` job, and fill in the VMs' Tailscale IPs.
-2. `docker compose restart prometheus`
-3. Check Status > Targets. Both VMs should be UP (screenshot this for the writeup).
-
 ## Notes
 
 - Do not forward ports 3000/9090/9100 on your router. Use Tailscale only.
